@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Duong Minh Ngoc (Tom) | Senior QA Automation Engineer</title>
-<meta name="description" content="Senior QA Automation Engineer in Ho Chi Minh City: Appium, Selenium and Playwright automation, security and load testing, AI coding agents. Available now.">
+<title>Duong Minh Ngoc (Tom) | Senior QA Automation Engineer, HCMC</title>
+<meta name="description" content="Senior QA Automation Engineer / SDET, Vietnam or remote: Appium, Selenium, Playwright, Python, API, CI/CD, performance, security, AI tools. Available now.">
 <link rel="canonical" href="https://duongminhngoc.com/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Duong Minh Ngoc (Tom) | Senior QA Automation Engineer">
+<meta property="og:title" content="Duong Minh Ngoc (Tom) | Senior QA Automation Engineer, HCMC">
 <meta property="og:description" content="300+ regression test cases automated per retailer for 8 US grocery retailers. With AI coding agents, a new suite stable in 1 week instead of a month. Available now, open to relocation and remote work.">
 <meta property="og:url" content="https://duongminhngoc.com/">
 <meta property="og:image" content="https://duongminhngoc.com/og.png">
@@ -24,19 +24,31 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "dateModified": "2026-11-23T10:30:00+07:00",
+  "dateModified": "2026-12-01T09:19:00+07:00",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://duongminhngoc.com/thumb.png",
+    "width": 1200,
+    "height": 1200
+  },
   "mainEntity": {
   "@type": "Person",
   "name": "Duong Minh Ngoc",
   "alternateName": "Tom",
   "jobTitle": "Senior QA Automation Engineer",
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "Senior QA Automation Engineer",
+    "alternateName": ["SDET", "Software Development Engineer in Test", "Senior Quality Engineer", "Test Automation Engineer", "Automation Tester"],
+    "occupationLocation": { "@type": "City", "name": "Ho Chi Minh City" }
+  },
   "url": "https://duongminhngoc.com/",
   "email": "contact@duongminhngoc.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ton Duc Thang University" },
   "knowsLanguage": ["English", "Vietnamese"],
   "sameAs": ["https://www.linkedin.com/in/duong-minh-ngoc"],
-  "knowsAbout": ["Test automation", "Mobile test automation", "Web test automation", "Appium", "Selenium", "pytest", "Python", "API testing", "Performance testing", "k6", "Security testing", "Burp Suite", "CI/CD", "Accessibility testing", "SQL", "AI-assisted testing", "AI coding agents", "Claude Code", "Model Context Protocol", "Large language models", "Self-hosted LLMs", "llama.cpp", "opencode", "Playwright"]
+  "knowsAbout": ["Test automation", "Mobile test automation", "Web test automation", "Appium", "Selenium", "pytest", "Python", "API testing", "Performance testing", "k6", "Security testing", "Burp Suite", "CI/CD", "Accessibility testing", "SQL", "AI-assisted testing", "AI coding agents", "Claude Code", "Model Context Protocol", "Large language models", "Self-hosted LLMs", "llama.cpp", "opencode", "Playwright", "Postman", "TypeScript", "Allure"]
   }
 }
 </script>
@@ -509,20 +521,21 @@
     </section>
 
     <section id="product">
-      <h2>Building a product with other people: TypeScript and a 58-test Playwright suite</h2>
+      <h2>Building a product with other people: TypeScript and a 66-test Playwright suite</h2>
       <p>I also build products with other people. One person rarely has every skill a product needs, so each of us covers what the other lacks. When someone brings me an idea, I work on it with them: I ask questions until the requirement is clear, suggest improvements, build it with an AI coding agent, and test it with the same care I give to a retailer's app. The idea stays theirs.</p>
-      <p>Write it: Chinese is one of these. Someone shared the idea with me and asked me to help make it real. It is an app for learning to write Simplified Chinese by hand, for English and Vietnamese speakers. You draw a character with a finger or a mouse and the app recognises it. A challenge asks you to write a whole sentence, then marks each character. It is a proof of concept and is not published yet.</p>
+      <p>Write it: Chinese is one of these: a Chinese handwriting practice app for English and Vietnamese speakers, with several features, each covered by Playwright tests. It is a proof of concept and is not published yet.</p>
       <ul>
-        <li><strong>Scope.</strong> We set it together: 713 characters from HSK levels 1 to 3 plus common basic characters, 20 sentence challenges, an English and a Vietnamese interface, and no server, so it works offline.</li>
+        <li><strong>Scope.</strong> We set it together: two interface languages, phones to desktop, and no server, so it works offline.</li>
         <li><strong>Build.</strong> Claude Code writes the code from a written brief and an architecture document. One TypeScript codebase runs as a website and as an Android app.</li>
         <li><strong>Testing.</strong> I write characters the way a learner does: wrong stroke order, joined strokes, look-alike pairs such as <span lang="zh-Hans">人</span> and <span lang="zh-Hans">八</span>. Each attempt that fails is saved with its exact strokes and becomes a permanent regression test.</li>
-        <li><strong>Automation.</strong> 58 Playwright end-to-end tests in 12 files, written in TypeScript, pass in under a minute.</li>
+        <li><strong>Automation.</strong> 66 Playwright end-to-end tests in 13 files, written in TypeScript, pass in under a minute. Each main screen has its own page object and its own tests.</li>
       </ul>
 
       <h3>How the Playwright suite is built</h3>
       <ul>
+        <li><strong>Page objects, handed in as fixtures.</strong> Each screen has a page object that holds its locators and actions: 9 for screens, plus 5 for shared parts such as the menu and dialogs. A custom Playwright fixture gives them to each test, so a test reads as the user's steps, and a changed button is fixed in one place. Typed options set the interface language and whether the app opens at the first-launch screen.</li>
         <li><strong>Against the real build.</strong> Playwright builds the app and serves the production bundle itself before the run, so the tests check what users would get, not a dev server.</li>
-        <li><strong>Locators a user would recognise.</strong> Elements are found by role and visible name (<code>getByRole</code>, over 100 uses), and web-first assertions such as <code>toHaveText</code> wait for the page on their own.</li>
+        <li><strong>Locators a user would recognise.</strong> Elements are found by role and visible name (<code>getByRole</code>), and web-first assertions such as <code>toHaveText</code> wait for the page on their own.</li>
         <li><strong>Real input.</strong> The mouse draws each character from its stroke data, and touch emulation covers phones and tablets.</li>
         <li><strong>6 screen sizes.</strong> Layout checks from a 320 × 568 phone to a 1440 × 900 desktop, in portrait and landscape.</li>
         <li><strong>Behaviour that breaks quietly.</strong> The app is taken offline with <code>setOffline</code> and must keep working. Data export is checked through a real file download, and progress must survive a reload.</li>
@@ -532,8 +545,8 @@
 
       <div class="shots">
         <figure class="lead">
-          <a class="shot" href="images/write_it_chinese_playwright.webp"><span class="vh">Open the full image: </span><img src="images/write_it_chinese_playwright-crop.webp" width="1400" height="624" loading="lazy" alt="Left: a Playwright test that opens a challenge, writes 我是越南人 and expects the labels and the message Correct! Well done. Below it, a terminal: the test passed in 15.2 seconds and the suite reports 58 passed in 51.6 seconds. Right: the app showing Correct! Well done. above the five written characters."></a>
-          <figcaption>One of the 58 tests, its run, and the app at the moment the test checks for "Correct! Well done." The code, the terminal lines and the app screen are all real, placed side by side in one image.</figcaption>
+          <a class="shot" href="images/write_it_chinese_playwright.webp"><span class="vh">Open the full image: </span><img src="images/write_it_chinese_playwright-crop.webp" width="1400" height="890" loading="lazy" alt="Left, top: a Playwright test that receives homePage, nav and challengesPage as fixtures, opens a challenge, writes 我是越南人 and expects the labels and the message Correct! Well done. Left, below: an excerpt of the ChallengesPage page object with its locators and a check method. Right: the app showing Correct! Well done. above the five written characters, and a terminal where the test passed in 15.6 seconds and the suite reports 66 passed in 53.2 seconds."></a>
+          <figcaption>One of the 66 tests, the page object it uses, its run, and the app at the moment the test checks for "Correct! Well done." The code, the terminal lines and the app screen are all real, placed side by side in one image.</figcaption>
         </figure>
       </div>
 
